@@ -37,37 +37,60 @@ Constraints:
      */
 
     class Solution {
-
         public int fib(int n) {
 
-            //using recusion
-            // T.C--2 ki power n
-            //space complexity of O(n) due to the recursion stack.
 
+            // using loop-O(N)
+            // if(n==0)return 0;
+            // if(n==1) return 1;
+            // int first=0;
+            // int second=1;
+            // int next=0;
 
-            // if(n<=1){
-            //     return n;
+            // for(int i=2;i<=n;i++){
+            //      next=first+second;
+            //     first=second;
+            //     second=next;
             // }
-            // return fib(n-1)+fib(n-2);
 
-            //loop---optimal ----> T.C--O(n)  S.P-O(1)
-
-            if(n<=1){
-                return n;
-            }
-            int a=0,b=1;
-            int result=0;
-            for(int i=2;i<=n;i++){
-                result=a+b;
-                a=b;
-                b=result;
-
-            }
-            return result;
+            // return next;
 
 
 
+            //using recursion  -
+            if(n<=1)return n;
+            int last=fib(n-1);
+            int slast=fib(n-2);
+
+            return last+slast;
         }
     }
 
+
+
+/*
+Form the recurrence relation
+Your code makes two recursive calls:
+fib(n - 1);
+fib(n - 2);
+
+
+Therefore:
+
+T(n)=T(n-1)+T(n-2)+O(1)
+
+
+Solving this recurrence gives:
+
+T(n)=O(2^n)}
+
+
+s.c-> Remember: recursive calls use the call stack.
+
+The maximum recursion depth is proportional to N.
+
+Even though two recursive calls are made, they are not both active at the same time. Java evaluates the first call, returns, and then evaluates the second.
+
+Therefore:S(n)=O(n)}
+*/
 }
