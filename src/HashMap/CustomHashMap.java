@@ -117,6 +117,26 @@ public class CustomHashMap {
         }
 
 
+        // The output shows "HashMAP.customHashMap$MyHashMap@34a245ab" because the default toString() method
+        // from Object class is being used, which prints the class name and hashCode in hexadecimal format.
+        // To print the map contents in a readable format, you need to override the toString() method.
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("{");
+            for (int i = 0; i < buckets.length; i++) {
+                for (Node node : buckets[i]) {
+                    sb.append(node.key).append("=").append(node.value).append(", ");
+                }
+            }
+            if (sb.length() > 1) {
+                sb.setLength(sb.length() - 2); // Remove last comma and space
+            }
+            sb.append("}");
+            return sb.toString();
+        }
+
+
 
     }
 
@@ -131,6 +151,7 @@ public class CustomHashMap {
         h1.put("d",88);
         h1.put("e",66);
         System.out.println("size:"+h1.size());
+        System.out.println(h1);
         h1.put("c",66);
         System.out.println("size:"+h1.size());
 
