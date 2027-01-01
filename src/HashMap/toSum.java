@@ -1,6 +1,7 @@
 package HashMap;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class toSum {
     /*
@@ -45,37 +46,64 @@ Only one valid answer exists.
 Follow-up: Can you come up with an algorithm that is less than O(n2) time complexity?
      */
 
-    public int[] twoSum(int[] nums, int target) {
+
 
         //brute force ----> O(N)^2
 
-        //      int n=nums.length;
-        //     int ans[]=new int[2];
-        //     for(int i=0;i<n;i++){
-        //         for(int j=i+1;j<n;j++){
+        //Time Complexity: O(N^2)
+        //Space Complexity: (O(1)
+        // public int[] twoSum(int[] nums, int target) {
+        //     int arr[]=new int[2];
+        //     for(int i=0;i<nums.length;i++){
+        //         for(int j=i+1;j<nums.length;j++){
         //             if(nums[i]+nums[j]==target){
-        //                 ans=new int[]{i,j};
-        //                 return ans;
+        //                 arr[0]=i;
+        //                 arr[1]=j;
         //             }
         //         }
         //     }
+        //     return arr;
+        // }
+
+
         //    // return new int[]{}; ==> this is also right
         //     return new int[]{-1,-1};
 
 
-
-
-//OPTIMAL SOLUTION --O(N)
-        HashMap<Integer,Integer> mp=new HashMap<>();
+    public int[] twoSum(int[] nums, int target) {
+        int arr[]=new int[2];
+        Map<Integer,Integer> mp=new HashMap<>();
         for(int i=0;i<nums.length;i++){
-            int findme=target-nums[i];
-            if(mp.containsKey(findme)){
-                return new int[]{i,mp.get(findme)};
+            int reqNo=target-nums[i];
+            if(mp.containsKey(reqNo)){
+                arr[0]=mp.get(reqNo);
+                arr[1]=i;
+                return arr;
             }
+
             mp.put(nums[i],i);
         }
-
-        return null;
+        return new int[]{};
 
     }
+
+
 }
+
+
+/*
+Consider this array:
+nums = [1, 2, 3, 4, 5, 6, 7, 8]
+target = 100
+
+
+Suppose no pair is found.
+- First iteration: HashMap stores 1 element.
+- Second iteration: HashMap stores 2 elements.
+- Third iteration: HashMap stores 3 elements.
+- Eventually: HashMap can store all N elements.
+
+Complexity	Result
+Time	(O(N)
+Auxiliary Space	(O(N)
+*/
